@@ -1,0 +1,4 @@
+interface:
+  display_name: "obsidian-archive-skill"
+  short_description: "Privacy-safe Obsidian metadata workflow"
+  default_prompt: "Use $obsidian-archive-skill to inspect Obsidian note metadata, extract abstracts, and build cited search pages without sharing full note bodies."

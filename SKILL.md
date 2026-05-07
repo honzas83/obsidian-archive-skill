@@ -10,17 +10,18 @@ Use this skill to work on Obsidian notes through frontmatter Properties, `abstra
 ## Quick Start
 
 1. Confirm the vault root.
-2. Confirm that the Obsidian desktop app is running before relying on the official CLI. On some setups the launcher prints an error instead of help when the app is not available.
-3. Prefer the official `obsidian` CLI for vault inspection, file listing, folders, links, tags, tasks, Properties, commands, plugins, themes, tabs, and search view interactions. Consult [references/obsidian-cli.md](references/obsidian-cli.md).
-4. Immediately locate the vault's own top-level `search/` directory in the filesystem. Create no output outside that directory.
-5. Point the helper at the vault root or a vault subfolder only. Do not point it at the whole repository unless the repository itself is the vault.
-6. When searching for information, exclude notes that are already inside the vault's top-level `search/` directory. Do not use generated search pages as source material.
-7. Use `python3 scripts/obsidian_note_tools.py summarize <vault-or-folder> [additional-targets...]` to collect note paths, frontmatter, and `abstract` callouts from Markdown notes only, without reading or returning full note bodies.
-8. The helper accepts one or more vault-scoped targets per invocation. Use this for selected notes, selected folders, or the full vault root, but stay at the metadata level.
-9. Assume some vault notes may contain invalid UTF-8. The helper should continue with replacement decoding and surface the issue in metadata instead of failing the scan.
-10. When the task needs Obsidian-native search semantics, write or refine a Search query rather than approximating it with plain text grep.
-11. When the user wants information from the vault, always generate a materialized search note under the vault's own top-level `search/` directory as the output artifact. Use `python3 scripts/obsidian_note_tools.py materialize-search ...` to create a note with a live Search section and a Citations section.
-12. When the task needs frontmatter edits, prefer `obsidian property:set` or `obsidian property:remove` when the app is available, and use `python3 scripts/obsidian_note_tools.py set-property ...` as the file-based fallback.
+2. Execute `obsidian` CLI commands outside the sandbox so the launcher can communicate with the desktop application.
+3. Confirm that the Obsidian desktop app is running before relying on the official CLI. On some setups the launcher prints an error instead of help when the app is not available.
+4. Prefer the official `obsidian` CLI for vault inspection, file listing, folders, links, tags, tasks, Properties, commands, plugins, themes, tabs, and search view interactions. Consult [references/obsidian-cli.md](references/obsidian-cli.md).
+5. Immediately locate the vault's own top-level `search/` directory in the filesystem. Create no output outside that directory.
+6. Point the helper at the vault root or a vault subfolder only. Do not point it at the whole repository unless the repository itself is the vault.
+7. When searching for information, exclude notes that are already inside the vault's top-level `search/` directory. Do not use generated search pages as source material.
+8. Use `python3 scripts/obsidian_note_tools.py summarize <vault-or-folder> [additional-targets...]` to collect note paths, frontmatter, and `abstract` callouts from Markdown notes only, without reading or returning full note bodies.
+9. The helper accepts one or more vault-scoped targets per invocation. Use this for selected notes, selected folders, or the full vault root, but stay at the metadata level.
+10. Assume some vault notes may contain invalid UTF-8. The helper should continue with replacement decoding and surface the issue in metadata instead of failing the scan.
+11. When the task needs Obsidian-native search semantics, write or refine a Search query rather than approximating it with plain text grep.
+12. When the user wants information from the vault, always generate a materialized search note under the vault's own top-level `search/` directory as the output artifact. Use `python3 scripts/obsidian_note_tools.py materialize-search ...` to create a note with a live Search section and a Citations section.
+13. When the task needs frontmatter edits, prefer `obsidian property:set` or `obsidian property:remove` when the app is available, and use `python3 scripts/obsidian_note_tools.py set-property ...` as the file-based fallback.
 
 ## Decision Guide
 
@@ -172,6 +173,7 @@ The script preserves the note body and rewrites only the frontmatter block.
 On setups where the `obsidian` CLI depends on the desktop app:
 
 - `obsidian --help` works only when the Obsidian desktop app is running
+- `obsidian` CLI calls must run outside the sandbox so the launcher can communicate with the desktop app
 - if the app is not running, the launcher prints: `The CLI is unable to find Obsidian. Please make sure Obsidian is running and try again.`
 
 Use the official CLI directly for:

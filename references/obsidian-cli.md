@@ -8,6 +8,8 @@ On some setups, the launcher only works when the Obsidian desktop app is running
 
 `The CLI is unable to find Obsidian. Please make sure Obsidian is running and try again.`
 
+For this skill, run `obsidian` CLI commands outside the sandbox so the launcher can communicate with the desktop application.
+
 General form:
 
 ```bash
